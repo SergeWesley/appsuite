@@ -264,6 +264,11 @@ export function ReadingHeatmap({ data }: ReadingHeatmapProps) {
           <div className="text-xs text-gray-600">Record journalier</div>
         </div>
       </div>
+
+      {/* Note explicative pour mobile */}
+      <div className="mt-3 text-xs text-gray-500 text-center sm:hidden">
+        Touchez un jour pour voir les détails
+      </div>
     </div>
   );
 }
