@@ -167,7 +167,7 @@ export function ExerciseDistributionChart({
                         className={`w-8 rounded-md cursor-pointer transition-all flex items-center justify-center relative ${getColorClass(
                           groupIndex,
                         )}`}
-                        style={{ width: "24px", minHeight: "20px" }}
+                        style={{ width: "24px", minHeight: "20px" } as React.CSSProperties}
                         title={`${set.reps} réps`}
                         onClick={() => {
                           setCompletedSets((prev) => {

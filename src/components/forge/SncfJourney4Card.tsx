@@ -59,7 +59,7 @@ export function SncfJourney4Card({ data, from, to }: SncfJourneyCardProps) {
       className="w-full max-w-4xl my-4 bg-white rounded-3xl overflow-hidden flex flex-col sm:flex-row relative"
       style={{
         boxShadow: "0 0 0 1px rgba(0,0,0,0.05), 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03)"
-      }}
+      } as React.CSSProperties}
     >
        {/* Côté gauche : Billet principal */}
        <div className="flex-1 p-6 sm:p-10 flex flex-col justify-between">

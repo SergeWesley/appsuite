@@ -85,7 +85,7 @@ export function SwipeableCard({
           style={{
             opacity: isRevealed ? 1 : deleteOpacity,
             scale: isRevealed ? 1 : deleteScale,
-          }}
+          } as React.CSSProperties}
           className="absolute inset-0 bg-red-500 rounded-xl flex items-center justify-end pr-6"
         >
           <button

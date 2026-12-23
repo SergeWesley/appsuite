@@ -59,7 +59,7 @@ export function SubscriptionCard({ subscription, index, onDelete }: Subscription
     >
       {/* Delete background (revealed on swipe) */}
       <motion.div
-        style={{ opacity: isRevealed ? 1 : deleteOpacity, scale: isRevealed ? 1 : deleteScale }}
+        style={{ opacity: isRevealed ? 1 : deleteOpacity, scale: isRevealed ? 1 : deleteScale } as React.CSSProperties}
         className="absolute inset-0 bg-red-500 rounded-xl flex items-center justify-end pr-6"
       >
         <button

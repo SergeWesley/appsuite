@@ -130,7 +130,7 @@ export function AgentChatModal() {
               exit={{ opacity: 0, scale: 0.95, y: -20 }}
               transition={{ duration: 0.2 }}
               className="fixed left-1/2 top-[10%] md:top-[15%] -translate-x-1/2 z-[101] w-[95%] max-w-2xl bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden"
-              style={{ maxHeight: "80vh", height: "600px" }}
+              style={{ maxHeight: "80vh", height: "600px" } as React.CSSProperties}
             >
               {/* Header */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/50">
