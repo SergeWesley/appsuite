@@ -112,9 +112,6 @@ export default function SpenderPage() {
                 key={sub.id}
                 subscription={sub}
                 index={index}
-                onDelete={(id) => setSubToDelete(id)}
-                onEdit={(s) => setEditingSub(s)}
-                onToggleActive={(id, active) => toggleSubscriptionActive(id, active)}
               />
             ))}
           </div>
