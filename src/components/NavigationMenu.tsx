@@ -217,6 +217,11 @@ export function NavigationMenu({
                   AppSuite v{process.env.NEXT_PUBLIC_APP_VERSION}
                   {process.env.NEXT_PUBLIC_GIT_COMMIT && `-${process.env.NEXT_PUBLIC_GIT_COMMIT}`}
                 </p>
+                {process.env.NEXT_PUBLIC_LAST_UPDATE && (
+                  <p className="text-[9px] text-gray-300 font-mono tracking-wide mt-0.5">
+                    Mis à jour le {process.env.NEXT_PUBLIC_LAST_UPDATE}
+                  </p>
+                )}
               </div>
             )}
           </motion.div>
