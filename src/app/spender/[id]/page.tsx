@@ -83,7 +83,7 @@ export default function SpenderDetailPage() {
           </button>
         )}
 
-        <div className="flex gap-3 pt-4">
+        <div className="flex flex-col sm:flex-row gap-3 pt-4">
           <button
             onClick={() => toggleSubscriptionActive(subscription.id, !(subscription.active !== false))}
             className="flex-1 px-4 py-3 rounded-xl border border-gray-200 hover:bg-gray-50 font-medium flex items-center justify-center gap-2"
