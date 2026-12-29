@@ -58,7 +58,7 @@ export default function SpenderDetailPage() {
             <CreditCard size={24} style={{ color: subscription.color || "#ef4444" }} />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-gray-900">{subscription.name}</h2>
+            <h2 className="text-lg font-medium text-gray-800">{subscription.name}</h2>
             <p className="text-gray-500">{subscription.category}</p>
           </div>
         </div>
@@ -66,7 +66,7 @@ export default function SpenderDetailPage() {
         <div className="grid grid-cols-2 gap-4">
           <div>
             <p className="text-xs text-gray-500">Prix mensuel</p>
-            <p className="font-bold text-gray-900">{subscription.amount.toFixed(2)} €</p>
+            <p className="text-sm text-gray-700">{subscription.amount.toFixed(2)} €</p>
           </div>
           <div>
             <p className="text-xs text-gray-500">Jour de prélèvement</p>

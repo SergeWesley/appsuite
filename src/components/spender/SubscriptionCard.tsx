@@ -40,11 +40,11 @@ export function SubscriptionCard({ subscription, index }: SubscriptionCardProps)
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex justify-between items-start">
-            <h3 className="font-semibold text-gray-900 truncate pr-2 text-lg">
+            <h3 className="text-sm font-medium text-gray-800 truncate pr-2">
               {subscription.name}
             </h3>
             <div className="text-right flex-shrink-0">
-              <p className="font-bold text-gray-900 whitespace-nowrap">{subscription.amount.toFixed(2)} € <span className="text-xs text-gray-500 font-normal">/ mois</span></p>
+              <p className="text-sm text-gray-700 whitespace-nowrap">{subscription.amount.toFixed(2)} € <span className="text-xs text-gray-500 font-normal">/ mois</span></p>
             </div>
           </div>
           <div className="flex justify-between items-center mt-2">
