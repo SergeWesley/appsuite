@@ -1,27 +1,43 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SubscriptionFormData, SUBSCRIPTION_CATEGORIES, SUBSCRIPTION_TEMPLATES, SubscriptionTemplate } from "@/types/spender";
+import { SubscriptionFormData, Subscription, SUBSCRIPTION_CATEGORIES, SUBSCRIPTION_TEMPLATES, SubscriptionTemplate } from "@/types/spender";
 import { X, WalletCards } from "lucide-react";
 
 interface CreateSubscriptionModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: (data: SubscriptionFormData) => void;
+  subscription?: Subscription | null;
 }
 
 export function CreateSubscriptionModal({
   isOpen,
   onClose,
   onSubmit,
+  subscription,
 }: CreateSubscriptionModalProps) {
-  const [name, setName] = useState("");
-  const [amount, setAmount] = useState<string>("");
-  const [billingDate, setBillingDate] = useState<number>(1);
-  const [category, setCategory] = useState(SUBSCRIPTION_CATEGORIES[0]);
-  const [appLink, setAppLink] = useState("");
-  const [color, setColor] = useState("#ef4444"); // Default Red 500
+  const isEdit = !!subscription;
+  const [name, setName] = useState(subscription?.name ?? "");
+  const [amount, setAmount] = useState<string>(subscription ? String(subscription.amount) : "");
+  const [billingDate, setBillingDate] = useState<number>(subscription?.billing_date ?? 1);
+  const [category, setCategory] = useState(subscription?.category ?? SUBSCRIPTION_CATEGORIES[0]);
+  const [appLink, setAppLink] = useState(subscription?.app_link ?? "");
+  const [color, setColor] = useState(subscription?.color ?? "#ef4444");
+
+  // Sync when subscription changes
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (subscription) {
+      setName(subscription.name);
+      setAmount(String(subscription.amount));
+      setBillingDate(subscription.billing_date);
+      setCategory(subscription.category);
+      setAppLink(subscription.app_link ?? "");
+      setColor(subscription.color ?? "#ef4444");
+    }
+  }, [subscription]);
 
   const handleSelectTemplate = (template: SubscriptionTemplate) => {
     setName(template.name);
@@ -84,7 +100,7 @@ export function CreateSubscriptionModal({
                     <WalletCards size={20} className="text-red-600" />
                   </div>
                   <h2 className="text-lg font-semibold text-gray-900">
-                    Nouvel abonnement
+                    {isEdit ? "Modifier l'abonnement" : "Nouvel abonnement"}
                   </h2>
                 </div>
                 <button
@@ -207,7 +223,7 @@ export function CreateSubscriptionModal({
                 disabled={!name.trim() || !amount}
                 className="flex-1 px-4 py-3 text-white bg-red-500 rounded-xl hover:bg-red-600 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Ajouter
+                {isEdit ? "Enregistrer" : "Ajouter"}
               </button>
             </div>
           </motion.div>

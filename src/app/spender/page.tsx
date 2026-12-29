@@ -14,8 +14,9 @@ import { SubscriptionFormData } from "@/types/spender";
 
 export default function SpenderPage() {
   
-  const { subscriptions, loading, addSubscription, deleteSubscription } = useSubscriptions();
+  const { subscriptions, loading, addSubscription, updateSubscription, deleteSubscription } = useSubscriptions();
   const [showAddModal, setShowAddModal] = useState(false);
+  const [editingSub, setEditingSub] = useState<any>(null);
   const [subToDelete, setSubToDelete] = useState<string | null>(null);
 
   const totalMonthly = subscriptions.reduce((sum, sub) => sum + sub.amount, 0);
@@ -24,6 +25,14 @@ export default function SpenderPage() {
     const success = await addSubscription(data);
     if (success) {
       setShowAddModal(false);
+    }
+  };
+
+  const handleEditSubscription = async (data: SubscriptionFormData) => {
+    if (!editingSub) return;
+    const success = await updateSubscription(editingSub.id, data);
+    if (success) {
+      setEditingSub(null);
     }
   };
 
@@ -104,6 +113,7 @@ export default function SpenderPage() {
                 subscription={sub}
                 index={index}
                 onDelete={(id) => setSubToDelete(id)}
+                onEdit={(s) => setEditingSub(s)}
               />
             ))}
           </div>
@@ -124,6 +134,14 @@ export default function SpenderPage() {
         isOpen={showAddModal}
         onClose={() => setShowAddModal(false)}
         onSubmit={handleAddSubscription}
+      />
+
+      {/* Edit Modal */}
+      <CreateSubscriptionModal
+        isOpen={editingSub !== null}
+        onClose={() => setEditingSub(null)}
+        onSubmit={handleEditSubscription}
+        subscription={editingSub}
       />
 
       {/* Delete Confirmation Modal */}

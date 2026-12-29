@@ -3,17 +3,18 @@
 import { useState } from "react";
 import { motion, useMotionValue, useTransform, PanInfo } from "framer-motion";
 import { Subscription } from "@/types/spender";
-import { Trash2, CreditCard, ExternalLink } from "lucide-react";
+import { Trash2, CreditCard, ExternalLink, Pencil } from "lucide-react";
 
 interface SubscriptionCardProps {
   subscription: Subscription;
   index: number;
   onDelete?: (id: string) => void;
+  onEdit?: (subscription: Subscription) => void;
 }
 
 const SWIPE_THRESHOLD = -80;
 
-export function SubscriptionCard({ subscription, index, onDelete }: SubscriptionCardProps) {
+export function SubscriptionCard({ subscription, index, onDelete, onEdit }: SubscriptionCardProps) {
   const [isRevealed, setIsRevealed] = useState(false);
   const x = useMotionValue(0);
   const deleteOpacity = useTransform(x, [-100, -50, 0], [1, 0.6, 0]);
@@ -125,6 +126,16 @@ export function SubscriptionCard({ subscription, index, onDelete }: Subscription
                 title="Ouvrir l'application"
               >
                 <ExternalLink size={20} />
+              </button>
+            )}
+            {onEdit && (
+              <button
+                onClick={(e) => { e.stopPropagation(); onEdit(subscription); }}
+                className="hidden sm:flex text-gray-300 hover:text-red-500 transition-colors p-2 rounded-lg hover:bg-red-50"
+                aria-label="Modifier"
+                title="Modifier"
+              >
+                <Pencil size={20} />
               </button>
             )}
             {onDelete && (
