@@ -29,7 +29,7 @@ export function SubscriptionCard({ subscription, index }: SubscriptionCardProps)
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.04 }}
       onClick={() => router.push(`/spender/${subscription.id}`)}
-      className="w-full text-left bg-white rounded-xl shadow-sm border border-gray-100 p-4 hover:shadow-md hover:border-gray-200 transition-all cursor-pointer"
+      className={`w-full text-left rounded-xl shadow-sm border p-4 transition-all cursor-pointer ${subscription.active === false ? "bg-gray-100 border-gray-200 opacity-40 grayscale" : "bg-white border-gray-100 hover:shadow-md hover:border-gray-200"}`}
     >
       <div className="flex items-center gap-4">
         <div
