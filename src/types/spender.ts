@@ -21,12 +21,38 @@ export interface SubscriptionFormData {
 }
 
 export const SUBSCRIPTION_CATEGORIES = [
-  "Divertissement", // Entertainment (Netflix, Spotify)
-  "Utilitaires",    // Utilities (Internet, Phone)
-  "Logiciels",      // Software (Adobe, Notion)
-  "Santé/Sport",    // Health/Fitness (Gym)
-  "Autre"           // Other
+  "Divertissement",   // Entertainment (Netflix, Spotify)
+  "Utilitaires",      // Utilities (Internet, Phone)
+  "Logiciels",        // Software (Adobe, Notion)
+  "Santé/Sport",      // Health/Fitness (Gym)
+  "Transport",        // Transport (Uber, train, métro)
+  "Alimentation",     // Food (restaurants, supermarché)
+  "Éducation",        // Education (cours, livres)
+  "Assurance",        // Insurance (auto, habitation)
+  "Logement",         // Housing (loyer, charges)
+  "Voiture",          // Car (essence, assurance auto, entretien)
+  "Autre",            // Other
 ];
+
+// Couleur par défaut pour chaque catégorie, utilisée si aucune couleur n'est définie
+export const SUBSCRIPTION_CATEGORY_COLORS: Record<string, string> = {
+  "Divertissement": "#8b5cf6",   // Violet
+  "Utilitaires": "#3b82f6",      // Bleu
+  "Logiciels": "#10b981",        // Vert
+  "Santé/Sport": "#ef4444",      // Rouge
+  "Transport": "#f59e0b",        // Orange
+  "Alimentation": "#a855f7",     // Mauve
+  "Éducation": "#22c55e",        // Vert émeraude
+  "Assurance": "#6366f1",        // Indigo
+  "Logement": "#ec4899",         // Rose
+  "Voiture": "#f97316",          // Orange rouge
+  "Autre": "#6b7280",            // Gris
+};
+
+export const getCategoryColor = (category?: string): string => {
+  if (!category) return "#ef4444"; // Red-500 fallback
+  return SUBSCRIPTION_CATEGORY_COLORS[category] ?? "#ef4444";
+};
 
 export interface SubscriptionTemplate {
   id: string;
@@ -71,5 +97,47 @@ export const SUBSCRIPTION_TEMPLATES: SubscriptionTemplate[] = [
     category: "Utilitaires",
     app_link: "https://chat.openai.com",
     color: "#10A37F"
+  },
+  {
+    id: "uber",
+    name: "Uber One",
+    category: "Transport",
+    app_link: "https://www.uber.com",
+    color: "#000000"
+  },
+  {
+    id: "myfactory",
+    name: "MyFactory",
+    category: "Alimentation",
+    app_link: "https://www.myfactory.fr",
+    color: "#F97316"
+  },
+  {
+    id: "coursera",
+    name: "Coursera Plus",
+    category: "Éducation",
+    app_link: "https://www.coursera.org",
+    color: "#0056D2"
+  },
+  {
+    id: "maaf",
+    name: "MAAF Assurance",
+    category: "Assurance",
+    app_link: "https://www.maaf.fr",
+    color: "#F39200"
+  },
+  {
+    id: "airbnb",
+    name: "Airbnb Logement",
+    category: "Logement",
+    app_link: "https://www.airbnb.fr",
+    color: "#FF3A21"
+  },
+  {
+    id: "totalenergies",
+    name: "TotalEnergies Carte",
+    category: "Voiture",
+    app_link: "https://www.totalenergies.fr",
+    color: "#C40227"
   },
 ];

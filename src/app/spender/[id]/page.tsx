@@ -8,7 +8,7 @@ import { Wallet, ArrowLeft, Trash2, Pencil, Power, CreditCard, ExternalLink } fr
 import { useSubscriptions } from "@/hooks/spender/useSubscriptions";
 import { CreateSubscriptionModal } from "@/components/spender/CreateSubscriptionModal";
 import { ConfirmationModal } from "@/components/ConfirmationModal";
-import { SubscriptionFormData } from "@/types/spender";
+import { SubscriptionFormData, getCategoryColor } from "@/types/spender";
 
 export default function SpenderDetailPage() {
   const params = useParams();
@@ -48,18 +48,22 @@ export default function SpenderDetailPage() {
     );
   }
 
+  const iconColor = getCategoryColor(subscription.category);
+
   return (
     <AppLayout title="Spender" icon={Wallet} iconColor="text-red-500" currentModule="spender" padding="px-4 sm:px-6 lg:px-8 py-8" onBack={() => router.push("/spender")}>
       {/* back button is in header */}
 
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 space-y-4">
         <div className="flex items-center gap-4">
-          <div className="p-3 rounded-xl" style={{ backgroundColor: `${subscription.color || "#ef4444"}20` }}>
-            <CreditCard size={24} style={{ color: subscription.color || "#ef4444" }} />
+          <div className="p-3 rounded-xl" style={{ backgroundColor: `${iconColor}1A` }}>
+            <CreditCard size={24} style={{ color: iconColor }} />
           </div>
           <div>
             <h2 className="text-lg font-medium text-gray-800">{subscription.name}</h2>
-            <p className="text-gray-500">{subscription.category}</p>
+            <p className="text-xs" style={{ color: iconColor }}>
+              {subscription.category}
+            </p>
           </div>
         </div>
 

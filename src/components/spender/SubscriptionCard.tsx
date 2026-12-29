@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Subscription } from "@/types/spender";
+import { Subscription, getCategoryColor } from "@/types/spender";
 import { CreditCard, ExternalLink } from "lucide-react";
 
 interface SubscriptionCardProps {
@@ -13,15 +13,14 @@ interface SubscriptionCardProps {
 export function SubscriptionCard({ subscription, index }: SubscriptionCardProps) {
   const router = useRouter();
 
-  const hasColor = !!subscription.color;
-  const iconColor = subscription.color || "#ef4444";
+  const categoryColor = getCategoryColor(subscription.category);
 
   const hexToRgb = (hex: string) => {
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
     return result ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}` : '16, 185, 129';
   };
 
-  const bgColor = `rgba(${hexToRgb(iconColor)}, 0.1)`;
+  const bgColor = `rgba(${hexToRgb(categoryColor)}, 0.1)`;
 
   return (
     <motion.div
@@ -36,7 +35,7 @@ export function SubscriptionCard({ subscription, index }: SubscriptionCardProps)
           className="p-3 rounded-xl flex-shrink-0"
           style={{ backgroundColor: bgColor }}
         >
-          <CreditCard size={24} style={{ color: iconColor }} />
+          <CreditCard size={24} style={{ color: categoryColor }} />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex justify-between items-start">
@@ -48,7 +47,7 @@ export function SubscriptionCard({ subscription, index }: SubscriptionCardProps)
             </div>
           </div>
           <div className="flex justify-between items-center mt-2">
-            <span className="inline-block px-2 py-1 bg-gray-50 text-gray-600 text-xs rounded border">
+            <span className="inline-block px-2 py-1 text-xs rounded border flex-shrink-0" style={{ color: categoryColor, borderColor: `${categoryColor}66`, backgroundColor: `${categoryColor}1A` }}>
               {subscription.category}
             </span>
             <p className="text-sm text-gray-500">

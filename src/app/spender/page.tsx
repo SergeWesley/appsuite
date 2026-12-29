@@ -10,7 +10,8 @@ import { useSubscriptions } from "@/hooks/spender/useSubscriptions";
 import { SubscriptionCard } from "@/components/spender/SubscriptionCard";
 import { CreateSubscriptionModal } from "@/components/spender/CreateSubscriptionModal";
 import { ConfirmationModal } from "@/components/ConfirmationModal";
-import { SubscriptionFormData } from "@/types/spender";
+import { SubscriptionFormData, SUBSCRIPTION_CATEGORIES, getCategoryColor } from "@/types/spender";
+import { useFilterPersistence } from "@/hooks/useFilterPersistence";
 
 export default function SpenderPage() {
   
@@ -18,8 +19,18 @@ export default function SpenderPage() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [editingSub, setEditingSub] = useState<any>(null);
   const [subToDelete, setSubToDelete] = useState<string | null>(null);
+  const { filters, updateFilter, toggleArrayFilter } = useFilterPersistence("spender-filters");
+  const selectedCategories = (filters.selectedCategory as string[] | undefined) ?? [];
 
-  const totalMonthly = subscriptions.reduce((sum, sub) => (sub.active !== false ? sum + sub.amount : sum), 0);
+  const filteredSubscriptions = selectedCategories.length > 0
+    ? subscriptions.filter((sub) => selectedCategories.includes(sub.category))
+    : subscriptions;
+
+  const totalMonthly = filteredSubscriptions.reduce((sum, sub) => (sub.active !== false ? sum + sub.amount : sum), 0);
+
+  const categoriesWithSubscriptions = [
+    ...new Set(subscriptions.map((sub) => sub.category)),
+  ];
 
   const handleAddSubscription = async (data: SubscriptionFormData) => {
     const success = await addSubscription(data);
@@ -75,6 +86,42 @@ export default function SpenderPage() {
               <p className="text-3xl font-bold text-gray-900">{totalMonthly.toFixed(2)} €</p>
             </div>
           </div>
+
+          {/* Category filters */}
+          <div className="flex gap-2 overflow-x-auto pb-2 mb-6 scrollbar-hide mt-4">
+            <button
+              onClick={() => updateFilter("selectedCategory", [])}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                selectedCategories.length === 0
+                  ? "bg-red-100 text-red-700 border border-red-200"
+                  : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
+              }`}
+            >
+              Toutes
+            </button>
+            {categoriesWithSubscriptions.map((cat) => {
+              const color = getCategoryColor(cat);
+              const isSelected = selectedCategories.includes(cat);
+              return (
+                <button
+                  key={cat}
+                  onClick={() => toggleArrayFilter("selectedCategory", cat)}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-full text-xs font-medium transition-colors whitespace-nowrap border ${
+                    isSelected ? "text-white" : "text-gray-600 border-gray-200 hover:bg-gray-50"
+                  }`}
+                  style={{
+                    backgroundColor: isSelected ? getCategoryColor(cat) : "transparent",
+                  }}
+                >
+                  <span
+                    className="w-2 h-2 rounded-full"
+                    style={{ backgroundColor: color }}
+                  />
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
 
@@ -107,7 +154,7 @@ export default function SpenderPage() {
         {/* Subscriptions List */}
         {!loading && subscriptions.length > 0 && (
           <div className="space-y-3">
-            {subscriptions.map((sub, index) => (
+            {filteredSubscriptions.map((sub, index) => (
               <SubscriptionCard
                 key={sub.id}
                 subscription={sub}
