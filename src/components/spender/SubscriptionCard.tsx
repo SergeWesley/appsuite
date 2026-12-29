@@ -3,18 +3,19 @@
 import { useState } from "react";
 import { motion, useMotionValue, useTransform, PanInfo } from "framer-motion";
 import { Subscription } from "@/types/spender";
-import { Trash2, CreditCard, ExternalLink, Pencil } from "lucide-react";
+import { Trash2, CreditCard, ExternalLink, Pencil, Power } from "lucide-react";
 
 interface SubscriptionCardProps {
   subscription: Subscription;
   index: number;
   onDelete?: (id: string) => void;
   onEdit?: (subscription: Subscription) => void;
+  onToggleActive?: (id: string, active: boolean) => void;
 }
 
 const SWIPE_THRESHOLD = -80;
 
-export function SubscriptionCard({ subscription, index, onDelete, onEdit }: SubscriptionCardProps) {
+export function SubscriptionCard({ subscription, index, onDelete, onEdit, onToggleActive }: SubscriptionCardProps) {
   const [isRevealed, setIsRevealed] = useState(false);
   const x = useMotionValue(0);
   const deleteOpacity = useTransform(x, [-100, -50, 0], [1, 0.6, 0]);
@@ -126,6 +127,16 @@ export function SubscriptionCard({ subscription, index, onDelete, onEdit }: Subs
                 title="Ouvrir l'application"
               >
                 <ExternalLink size={20} />
+              </button>
+            )}
+            {onToggleActive && (
+              <button
+                onClick={(e) => { e.stopPropagation(); onToggleActive(subscription.id, !(subscription.active !== false)); }}
+                className={`hidden sm:flex transition-colors p-2 rounded-lg hover:bg-red-50 ${subscription.active !== false ? "text-green-500 hover:text-red-500" : "text-gray-300 hover:text-green-500"}`}
+                aria-label={subscription.active !== false ? "Désactiver" : "Activer"}
+                title={subscription.active !== false ? "Désactiver" : "Activer"}
+              >
+                <Power size={20} />
               </button>
             )}
             {onEdit && (

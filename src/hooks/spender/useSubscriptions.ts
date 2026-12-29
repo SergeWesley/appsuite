@@ -25,6 +25,7 @@ export function useSubscriptions() {
         ...sub,
         app_link: sub.app_link || undefined,
         color: sub.color || undefined,
+        active: sub.active !== false,
       }));
       setSubscriptions(mapped);
     } catch (err: any) {
@@ -122,6 +123,24 @@ export function useSubscriptions() {
     }
   };
 
+  const toggleSubscriptionActive = async (id: string, active: boolean) => {
+    try {
+      const { error: err } = await supabase
+        .from("subscriptions")
+        .update({ active })
+        .eq("id", id);
+
+      if (err) throw err;
+      setSubscriptions((prev) =>
+        prev.map((sub) => (sub.id === id ? { ...sub, active } : sub))
+      );
+      return true;
+    } catch (err: any) {
+      setError(err.message);
+      return false;
+    }
+  };
+
   const deleteSubscription = async (id: string) => {
     try {
       const { error: err } = await supabase
@@ -144,6 +163,7 @@ export function useSubscriptions() {
     error,
     addSubscription,
     updateSubscription,
+    toggleSubscriptionActive,
     deleteSubscription,
     refresh: fetchSubscriptions,
   };

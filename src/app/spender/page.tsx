@@ -14,12 +14,12 @@ import { SubscriptionFormData } from "@/types/spender";
 
 export default function SpenderPage() {
   
-  const { subscriptions, loading, addSubscription, updateSubscription, deleteSubscription } = useSubscriptions();
+  const { subscriptions, loading, addSubscription, updateSubscription, toggleSubscriptionActive, deleteSubscription } = useSubscriptions();
   const [showAddModal, setShowAddModal] = useState(false);
   const [editingSub, setEditingSub] = useState<any>(null);
   const [subToDelete, setSubToDelete] = useState<string | null>(null);
 
-  const totalMonthly = subscriptions.reduce((sum, sub) => sum + sub.amount, 0);
+  const totalMonthly = subscriptions.reduce((sum, sub) => (sub.active !== false ? sum + sub.amount : sum), 0);
 
   const handleAddSubscription = async (data: SubscriptionFormData) => {
     const success = await addSubscription(data);
@@ -114,6 +114,7 @@ export default function SpenderPage() {
                 index={index}
                 onDelete={(id) => setSubToDelete(id)}
                 onEdit={(s) => setEditingSub(s)}
+                onToggleActive={(id, active) => toggleSubscriptionActive(id, active)}
               />
             ))}
           </div>

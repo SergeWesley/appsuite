@@ -7,6 +7,7 @@ export interface Subscription {
   category: string;
   app_link?: string;
   color?: string; // Hex color or pre-defined tailwind base string
+  active?: boolean;
   created_at: string;
 }
 
