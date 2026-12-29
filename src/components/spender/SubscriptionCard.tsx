@@ -3,7 +3,19 @@
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Subscription, getCategoryColor } from "@/types/spender";
-import { CreditCard, ExternalLink } from "lucide-react";
+import {
+  CreditCard,
+  Smartphone,
+  Layers,
+  Dumbbell,
+  Car,
+  Utensils,
+  BookOpen,
+  Shield,
+  Home,
+  Play,
+  ExternalLink,
+} from "lucide-react";
 
 interface SubscriptionCardProps {
   subscription: Subscription;
@@ -14,6 +26,23 @@ export function SubscriptionCard({ subscription, index }: SubscriptionCardProps)
   const router = useRouter();
 
   const categoryColor = getCategoryColor(subscription.category);
+
+  const CATEGORY_ICONS: Record<string, React.ElementType> = {
+    Divertissement: Play,
+    Utilisateurs: CreditCard,
+    Utilitaires: Smartphone,
+    Logiciels: Layers,
+    "Santé/Sport": Dumbbell,
+    Transport: Car,
+    Voiture: Car,
+    Alimentation: Utensils,
+    Éducation: BookOpen,
+    Assurance: Shield,
+    Logement: Home,
+    Autre: CreditCard,
+  };
+
+  const CategoryIcon = CATEGORY_ICONS[subscription.category] || CreditCard;
 
   const hexToRgb = (hex: string) => {
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -35,7 +64,7 @@ export function SubscriptionCard({ subscription, index }: SubscriptionCardProps)
           className="p-3 rounded-xl flex-shrink-0"
           style={{ backgroundColor: bgColor }}
         >
-          <CreditCard size={24} style={{ color: categoryColor }} />
+          <CategoryIcon size={24} style={{ color: categoryColor }} />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex justify-between items-start">
