@@ -13,20 +13,29 @@ interface SubscriptionCardProps {
   onToggleActive?: (id: string, active: boolean) => void;
 }
 
-const SWIPE_THRESHOLD = -80;
+const SWIPE_THRESHOLD = 80;
 
 export function SubscriptionCard({ subscription, index, onDelete, onEdit, onToggleActive }: SubscriptionCardProps) {
-  const [isRevealed, setIsRevealed] = useState(false);
+  const [revealedSide, setRevealedSide] = useState<"left" | "right" | null>(null);
   const x = useMotionValue(0);
   const deleteOpacity = useTransform(x, [-100, -50, 0], [1, 0.6, 0]);
   const deleteScale = useTransform(x, [-100, -50, 0], [1, 0.8, 0.5]);
+  const editOpacity = useTransform(x, [0, 50, 100], [0, 0.6, 1]);
+  const editScale = useTransform(x, [0, 50, 100], [0.5, 0.8, 1]);
 
   const handleDragEnd = (_: never, info: PanInfo) => {
-    if (info.offset.x < SWIPE_THRESHOLD) {
-      setIsRevealed(true);
+    if (info.offset.x < -SWIPE_THRESHOLD) {
+      setRevealedSide("right");
+    } else if (info.offset.x > SWIPE_THRESHOLD) {
+      setRevealedSide("left");
     } else {
-      setIsRevealed(false);
+      setRevealedSide(null);
     }
+  };
+
+  const handleSnapBack = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setRevealedSide(null);
   };
 
   const handleDelete = (e: React.MouseEvent) => {
@@ -36,9 +45,12 @@ export function SubscriptionCard({ subscription, index, onDelete, onEdit, onTogg
     }
   };
 
-  const handleSnapBack = (e: React.MouseEvent) => {
+  const handleEditClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setIsRevealed(false);
+    if (onEdit) {
+      onEdit(subscription);
+    }
+    setRevealedSide(null);
   };
 
   const hasColor = !!subscription.color;
@@ -59,9 +71,36 @@ export function SubscriptionCard({ subscription, index, onDelete, onEdit, onTogg
       transition={{ delay: index * 0.04 }}
       className="relative overflow-hidden rounded-xl w-full"
     >
-      {/* Delete background (revealed on swipe) */}
+      {/* Edit background (revealed on swipe right) */}
       <motion.div
-        style={{ opacity: isRevealed ? 1 : deleteOpacity, scale: isRevealed ? 1 : deleteScale } as React.CSSProperties}
+        style={{ opacity: revealedSide === "left" ? 1 : editOpacity, scale: revealedSide === "left" ? 1 : editScale } as React.CSSProperties}
+        className="absolute inset-0 bg-blue-500 rounded-xl flex items-center justify-start pl-6 gap-6"
+      >
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            if (onToggleActive) onToggleActive(subscription.id, !(subscription.active !== false));
+            setRevealedSide(null);
+          }}
+          className="flex flex-col items-center gap-1 text-white"
+          aria-label={subscription.active !== false ? "Désactiver" : "Activer"}
+        >
+          <Power size={24} />
+          <span className="text-xs font-medium">{subscription.active !== false ? "Désactiver" : "Activer"}</span>
+        </button>
+        <button
+          onClick={handleEditClick}
+          className="flex flex-col items-center gap-1 text-white"
+          aria-label="Modifier l'abonnement"
+        >
+          <Pencil size={24} />
+          <span className="text-xs font-medium">Modifier</span>
+        </button>
+      </motion.div>
+
+      {/* Delete background (revealed on swipe left) */}
+      <motion.div
+        style={{ opacity: revealedSide === "right" ? 1 : deleteOpacity, scale: revealedSide === "right" ? 1 : deleteScale } as React.CSSProperties}
         className="absolute inset-0 bg-red-500 rounded-xl flex items-center justify-end pr-6"
       >
         <button
@@ -76,16 +115,16 @@ export function SubscriptionCard({ subscription, index, onDelete, onEdit, onTogg
 
       {/* Card content (draggable) */}
       <motion.div
-        drag={onDelete ? "x" : false}
+        drag={onEdit || onDelete ? "x" : false}
         dragDirectionLock
-        dragConstraints={{ left: -100, right: 0 }}
+        dragConstraints={{ left: -100, right: 100 }}
         dragElastic={0.1}
         onDragEnd={handleDragEnd}
-        animate={{ x: isRevealed ? -100 : 0 }}
+        animate={{ x: revealedSide === "right" ? -100 : revealedSide === "left" ? 100 : 0 }}
         transition={{ type: "spring", stiffness: 500, damping: 35 }}
-        style={{ x: isRevealed ? undefined : x }}
-        className={`w-full text-left bg-white rounded-xl shadow-sm border border-gray-100 p-4 hover:shadow-md hover:border-gray-200 transition-all touch-pan-y ${onDelete ? "cursor-grab active:cursor-grabbing" : ""}`}
-        onClick={isRevealed ? handleSnapBack : undefined}
+        style={{ x: revealedSide ? undefined : x }}
+        className={`w-full text-left bg-white rounded-xl shadow-sm border border-gray-100 p-4 hover:shadow-md hover:border-gray-200 transition-all touch-pan-y ${onEdit || onDelete ? "cursor-grab active:cursor-grabbing" : ""}`}
+        onClick={revealedSide ? handleSnapBack : undefined}
       >
         <div className="flex items-center gap-4">
           <div 
@@ -99,9 +138,8 @@ export function SubscriptionCard({ subscription, index, onDelete, onEdit, onTogg
               <h3 className="font-semibold text-gray-900 truncate pr-2 text-lg">
                 {subscription.name}
               </h3>
-              <div className="text-right">
-                <p className="font-bold text-gray-900">{subscription.amount.toFixed(2)} €</p>
-                <p className="text-xs text-gray-500">/ mois</p>
+              <div className="text-right flex-shrink-0">
+                <p className="font-bold text-gray-900 whitespace-nowrap">{subscription.amount.toFixed(2)} € <span className="text-xs text-gray-500 font-normal">/ mois</span></p>
               </div>
             </div>
             <div className="flex justify-between items-center mt-2">
@@ -132,7 +170,7 @@ export function SubscriptionCard({ subscription, index, onDelete, onEdit, onTogg
             {onToggleActive && (
               <button
                 onClick={(e) => { e.stopPropagation(); onToggleActive(subscription.id, !(subscription.active !== false)); }}
-                className={`hidden sm:flex transition-colors p-2 rounded-lg hover:bg-red-50 ${subscription.active !== false ? "text-green-500 hover:text-red-500" : "text-gray-300 hover:text-green-500"}`}
+                className={`flex transition-colors p-2 rounded-lg hover:bg-red-50 ${subscription.active !== false ? "text-green-500 hover:text-red-500" : "text-gray-300 hover:text-green-500"}`}
                 aria-label={subscription.active !== false ? "Désactiver" : "Activer"}
                 title={subscription.active !== false ? "Désactiver" : "Activer"}
               >
