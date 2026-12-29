@@ -74,20 +74,8 @@ export function SubscriptionCard({ subscription, index, onDelete, onEdit, onTogg
       {/* Edit background (revealed on swipe right) */}
       <motion.div
         style={{ opacity: revealedSide === "left" ? 1 : editOpacity, scale: revealedSide === "left" ? 1 : editScale } as React.CSSProperties}
-        className="absolute inset-0 bg-blue-500 rounded-xl flex items-center justify-start pl-6 gap-6"
+        className="absolute inset-0 bg-blue-500 rounded-xl flex items-center justify-start pl-6"
       >
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            if (onToggleActive) onToggleActive(subscription.id, !(subscription.active !== false));
-            setRevealedSide(null);
-          }}
-          className="flex flex-col items-center gap-1 text-white"
-          aria-label={subscription.active !== false ? "Désactiver" : "Activer"}
-        >
-          <Power size={24} />
-          <span className="text-xs font-medium">{subscription.active !== false ? "Désactiver" : "Activer"}</span>
-        </button>
         <button
           onClick={handleEditClick}
           className="flex flex-col items-center gap-1 text-white"
