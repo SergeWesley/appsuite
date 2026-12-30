@@ -209,18 +209,9 @@ export function ExerciseDistributionChart({
                       <Pencil size={12} className="hidden sm:inline-block opacity-0 group-hover:opacity-100 transition-opacity text-gray-500" />
                     </button>
                     {wg.notes && (
-                      <button
-                        onClick={() =>
-                          setActiveNote({
-                            title: `${group.name} (${wg.weight === 0 ? "PdC" : wg.weight + " kg"})`,
-                            text: wg.notes!,
-                          })
-                        }
-                        className="w-6 h-6 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center hover:bg-amber-200 transition-colors flex-shrink-0 shadow-sm"
-                        title="Voir les notes"
-                      >
-                        <FileText size={12} />
-                      </button>
+                      <span className="text-xs text-amber-600 capitalize">
+                        {wg.notes?.substring(0, 5) + (wg.notes?.length > 5 ? "..." : "")}
+                      </span>
                     )}
                   </div>
                 </div>
